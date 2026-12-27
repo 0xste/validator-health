@@ -12,7 +12,7 @@ import (
 
 // QueryInstant is shorthand for querying
 func (c *Client) QueryInstant(ctx context.Context, q string) (model.Value, error) {
-	result, warnings, err := v1.NewAPI(c.c).Query(ctx, q, time.Now())
+	result, warnings, _, err := v1.NewAPI(c.c).Query(ctx, q, time.Now())
 	if err != nil {
 		return nil, err
 	}
@@ -28,7 +28,7 @@ func (c *Client) QueryRange(ctx context.Context, q string, start, end time.Time,
 	ctx, cancel := context.WithTimeout(ctx, c.timeout)
 	defer cancel()
 
-	result, warnings, err := v1.NewAPI(c.c).QueryRange(ctx, q, v1.Range{
+	result, warnings, _, err := v1.NewAPI(c.c).QueryRange(ctx, q, v1.Range{
 		Start: start,
 		End:   end,
 		Step:  step,
