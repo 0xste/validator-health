@@ -2,6 +2,8 @@ module github.com/0xste/validator-stats
 
 go 1.20
 
+toolchain go1.27.5
+
 require (
 	github.com/go-resty/resty/v2 v2.7.0
 	github.com/pkg/errors v0.9.1

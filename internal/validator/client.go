@@ -3,7 +3,6 @@ package validator
 import (
 	"context"
 	"fmt"
-	"sync/atomic"
 	"time"
 
 	"github.com/0xste/validator-stats/pkg/beacon"
@@ -11,7 +10,6 @@ import (
 )
 
 type Client struct {
-	requests     atomic.Int64
 	promClient   *prom.Client
 	beaconClient *beacon.Client
 }
@@ -37,9 +35,6 @@ func (c *Client) GetEstimatedDuration(items int) time.Duration {
 	return c.beaconClient.GetEstimatedDuration(items)
 }
 
-func (c *Client) logStatus() {
-	time.Sleep(time.Second * 30)
-}
 func (c *Client) GetValidatorHealth(pubkey string, lookback time.Duration) (*Health, error) {
 	validator, err := c.beaconClient.GetValidator(context.Background(), pubkey)
 	if err != nil {
