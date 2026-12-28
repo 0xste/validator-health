@@ -10,7 +10,7 @@
 - Create a file called pubkeys.yml
 - Add the pubkeys you care about
 - Set the appropriate env vars:
-  - `RUN_MODE=file` 
+  - `RUN_MODE=file`
   - `TIME_RANGE` default == 90 days
 
 ### Prometheus mode
@@ -23,7 +23,7 @@
 
 ### Running
 - Run the go application either as a binary:
-  - ./validator-stats 
+  - ./validator-stats
 - Or as a go application
   - go run cmd/main.go
 
@@ -54,7 +54,7 @@
     - index
     - timestamp (of the state snapshot)
 
-  
+
 - This has some brief summary info about each public key provided
 
 

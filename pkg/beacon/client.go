@@ -78,7 +78,9 @@ type Validator struct {
 }
 
 func (c *Client) GetValidator(ctx context.Context, pubkeys ...string) (*Validator, error) {
-	c.rl.Wait(ctx)
+	if err := c.rl.Wait(ctx); err != nil {
+		return nil, err
+	}
 	resp, err := c.rc.R().
 		SetContext(ctx).
 		Get(fmt.Sprintf("/api/v1/validator/%s", delimit(pubkeys, ",")))
@@ -86,7 +88,9 @@ func (c *Client) GetValidator(ctx context.Context, pubkeys ...string) (*Validato
 		return nil, err
 	}
 	if resp.StatusCode() == http.StatusTooManyRequests {
-		c.rl.Wait(ctx)
+		if err := c.rl.Wait(ctx); err != nil {
+			return nil, err
+		}
 		return nil, fmt.Errorf("rate_limit_exceeded")
 	}
 	if resp.StatusCode() == http.StatusBadRequest && bytes.Contains(resp.Body(), []byte("pubkey(s) did not resolve to a validator")) {
@@ -145,7 +149,9 @@ type Proposals struct {
 }
 
 func (c *Client) GetValidatorProposals(ctx context.Context, epoch string, pubkeys ...string) (*Proposals, error) {
-	c.rl.Wait(ctx)
+	if err := c.rl.Wait(ctx); err != nil {
+		return nil, err
+	}
 	delimited := delimit(pubkeys, ",")
 	resp, err := c.rc.R().
 		SetContext(ctx).
@@ -197,7 +203,9 @@ type Stats struct {
 }
 
 func (c *Client) GetValidatorStats(ctx context.Context, days int, index int) (*Stats, error) {
-	c.rl.Wait(ctx)
+	if err := c.rl.Wait(ctx); err != nil {
+		return nil, err
+	}
 	resp, err := c.rc.R().
 		SetContext(ctx).
 		Get(fmt.Sprintf("/api/v1/validator/stats/%d", index))
