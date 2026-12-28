@@ -104,7 +104,7 @@ func writeValidators(client *validator.Client, pubkeys []string) error {
 	if err != nil {
 		return errors.Wrap(err, "failed to create out file")
 	}
-	defer outFile.Close()
+	defer func() { _ = outFile.Close() }()
 	outWriter := csv.NewWriter(outFile)
 	defer outWriter.Flush()
 
@@ -120,7 +120,7 @@ func writeValidators(client *validator.Client, pubkeys []string) error {
 	if err != nil {
 		return errors.Wrap(err, "failed to create info file")
 	}
-	defer infoFile.Close()
+	defer func() { _ = infoFile.Close() }()
 	infoWriter := csv.NewWriter(infoFile)
 	defer infoWriter.Flush()
 	err = infoWriter.Write([]string{"pubkey", "status", "withdrawal", "slashed", "name", "index", "timestamp"})
