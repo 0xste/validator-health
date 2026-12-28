@@ -63,5 +63,13 @@
 ## Gotchas
 - blockcha.in has a 10 requests per minute Rate limit, if you have a lot of validators, this can take some time... you can upgrade this
 
+## Releases
+Images are built by CI from `main` and version tags; binaries are attached to the release for each version tag. Both carry build provenance. Check before running:
+- `gh attestation verify oci://ghcr.io/0xste/validator-health:latest --repo 0xste/validator-health`
+- `gh attestation verify validator-health_linux_amd64 --repo 0xste/validator-health`
+
+The image reads and writes `/data`:
+`docker run --rm --user "$(id -u)" -v "$PWD:/data" -e RUN_MODE=file ghcr.io/0xste/validator-health`
+
 ## Licence
 [Apache-2.0](LICENSE)
