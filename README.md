@@ -1,8 +1,10 @@
-# validator-stats
+# validator-health
 
 ## Background
 - Makes use of the beaconcha.in API
 - Can read from a YML file of pubkeys, or can be configured to read from prometheus eth-prysm validator metrics if you have them centralised
+
+**Note:** beaconcha.in now requires an API key and this tool does not send one yet, so requests fail with 401.
 
 ## Getting Started
 
@@ -60,3 +62,6 @@
 
 ## Gotchas
 - blockcha.in has a 10 requests per minute Rate limit, if you have a lot of validators, this can take some time... you can upgrade this
+
+## Licence
+[Apache-2.0](LICENSE)
